@@ -1,0 +1,43 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import TopicVisual from './TopicVisual.astro';
+import type { VisualKind } from '../../data/site';
+
+export interface TopicGalleryItem {
+  label: string;
+  visual?: VisualKind;
+}
+
+interface Props {
+  id?: string;
+  accent?: string;
+  title?: string;
+  text?: string;
+  items: TopicGalleryItem[];
+  sectionClass?: string;
+}
+
+const {
+  id = 'portfolio',
+  accent = 'Примеры',
+  title = 'наших работ',
+  text = '',
+  items,
+  sectionClass = 'bg-slate-50 py-16',
+} = Astro.props;
+---
+
+<section id={id} class={sectionClass}>
+  <div class="site-container">
+    <SectionHeading accent={accent} title={title} description={text} />
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        items.map((item) => (
+          <div data-reveal class="overflow-hidden rounded-2xl">
+            <TopicVisual visual={item.visual} label={item.label} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

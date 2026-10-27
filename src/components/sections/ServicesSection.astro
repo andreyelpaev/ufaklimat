@@ -1,24 +1,44 @@
 ---
 import SectionHeading from '../SectionHeading.astro';
+import TopicVisual from './TopicVisual.astro';
 import type { ServiceItem } from '../../data/site';
 
 interface Props {
   items: ServiceItem[];
+  id?: string;
+  headingAccent?: string;
+  headingTitle?: string;
 }
 
-const { items } = Astro.props;
+const {
+  items,
+  id = 'deadlines',
+  headingAccent = 'Наши услуги',
+  headingTitle = '',
+} = Astro.props;
 ---
 
-<section id="deadlines" class="py-16">
+<section id={id} class="py-16">
   <div class="site-container">
-    <SectionHeading accent="Наши услуги" />
+    <SectionHeading accent={headingAccent} title={headingTitle} />
     <div class="mt-10 grid gap-6 md:grid-cols-3">
       {items.map((item) => (
         <article
           data-reveal
           class="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-4 shadow-soft transition hover:-translate-y-1 hover:shadow-2xl"
         >
-          <img src={item.image} alt={item.title} class="h-48 w-full rounded-2xl object-cover" loading="lazy" />
+          {
+            item.image ? (
+              <img
+                src={item.image}
+                alt={item.title}
+                class="h-48 w-full rounded-2xl object-cover"
+                loading="lazy"
+              />
+            ) : (
+              <TopicVisual visual={item.visual} label={item.title} className="h-48" />
+            )
+          }
           <h3 class="mt-4 text-xl font-semibold">{item.title}</h3>
           <p class="mt-2 text-sm text-slate-600">{item.text}</p>
           <button

@@ -34,10 +34,20 @@ export interface MenuItem {
   label: string;
 }
 
+/** Тема иллюстрации-заглушки для услуг, где нет реальных фотографий техники. */
+export type VisualKind = 'fridge' | 'coffee' | 'stove' | 'washer' | 'ac-duct' | 'service';
+
 export interface ServiceItem {
   title: string;
   text: string;
-  image: string;
+  /** Реальное фото. Если его нет — рисуется тематическая заглушка по `visual`. */
+  image?: string;
+  visual?: VisualKind;
+}
+
+export interface QuizField {
+  label: string;
+  options: string[];
 }
 
 export interface ProductItem {
@@ -105,6 +115,8 @@ export const asset = (path: string) => `${externalSite}/${path}`;
 
 export const siteMeta = {
   title: 'УфаКлимат - установка и ремонт кондиционеров в Уфе',
+  description:
+    'Установка, обслуживание и ремонт кондиционеров в Уфе и Башкортостане. Подбор оборудования, монтаж от 5 000 ₽, гарантия 2 года.',
 };
 
 export const menu: MenuItem[] = [
@@ -115,6 +127,16 @@ export const menu: MenuItem[] = [
   { href: '#otziv', label: 'Отзывы' },
   { href: '#faq', label: 'Вопрос-ответ' },
   { href: '#kompanya', label: 'О компании' },
+  { href: '#contacts', label: 'Контакты' },
+];
+
+/** Меню страниц отдельных услуг. Якоря совпадают с id секций в ServiceLandingLayout. */
+export const serviceMenu: MenuItem[] = [
+  { href: '#services', label: 'Услуги' },
+  { href: '#process', label: 'Как работаем' },
+  { href: '#portfolio', label: 'Портфолио' },
+  { href: '#advantages', label: 'Преимущества' },
+  { href: '#faq', label: 'Вопрос-ответ' },
   { href: '#contacts', label: 'Контакты' },
 ];
 

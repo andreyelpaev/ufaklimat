@@ -1,0 +1,37 @@
+---
+import ServiceLandingLayout from '../layouts/ServiceLandingLayout.astro';
+
+import {
+  advantages,
+  advantagesHeading,
+  faq,
+  gallery,
+  galleryTitle,
+  hero,
+  menu,
+  processSteps,
+  quiz,
+  services,
+  servicesHeading,
+  siteMeta,
+  consultationLead,
+} from '../data/coffee-repair';
+
+const page = {
+  siteMeta,
+  menu,
+  hero,
+  services,
+  servicesHeading,
+  processSteps,
+  gallery,
+  galleryTitle,
+  advantages,
+  advantagesHeading,
+  quiz,
+  faq,
+  consultationLead,
+};
+---
+
+<ServiceLandingLayout page={page} />

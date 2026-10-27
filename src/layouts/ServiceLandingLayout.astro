@@ -1,0 +1,155 @@
+---
+import ContactsNote from '../content/text/service-contacts-note.mdx';
+import ContactModal from '../components/ContactModal.astro';
+import FloatingActions from '../components/FloatingActions.astro';
+import PageScripts from '../components/PageScripts.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import AdvantagesSection from '../components/sections/AdvantagesSection.astro';
+import ConsultationSection from '../components/sections/ConsultationSection.astro';
+import ContactsSection from '../components/sections/ContactsSection.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import ProcessSection from '../components/sections/ProcessSection.astro';
+import QuizSection from '../components/sections/QuizSection.astro';
+import ServicesSection from '../components/sections/ServicesSection.astro';
+import TopicGallery from '../components/sections/TopicGallery.astro';
+
+import BaseLayout from './BaseLayout.astro';
+
+import {
+  companyInfo,
+  contactModal,
+  contactsCard,
+  messengerLinks,
+} from '../data/site';
+
+import type {
+  AdvantageItem,
+  FaqItem,
+  MenuItem,
+  QuizField,
+  ServiceItem,
+  VisualKind,
+} from '../data/site';
+
+export interface ServicePageHero {
+  eyebrow: string;
+  accent: string;
+  accentHighlight: string;
+  title: string;
+  highlights: string[];
+  ctaHref: string;
+  ctaLabel: string;
+  description: string;
+  priceLabel: string;
+  priceValue: string;
+  priceNote: string;
+  secondaryPriceLabel: string;
+  secondaryPriceValue: string;
+  badges: string[];
+  ctaSecondaryLabel: string;
+  ctaSecondaryHref: string;
+}
+
+export interface ServicePageGalleryItem {
+  label: string;
+  visual?: VisualKind;
+}
+
+export interface ServicePageData {
+  siteMeta: { title: string; description: string };
+  menu: MenuItem[];
+  hero: ServicePageHero;
+  services: ServiceItem[];
+  servicesHeading: string;
+  processSteps: { number: string; title: string; description: string }[];
+  gallery: ServicePageGalleryItem[];
+  galleryTitle: string;
+  advantages: AdvantageItem[];
+  advantagesHeading: string;
+  quiz: {
+    fields: QuizField[];
+    accent: string;
+    title: string;
+    description: string;
+    submitLabel: string;
+  };
+  faq: FaqItem[];
+  consultationLead: {
+    masterVisual: VisualKind;
+    masterName: string;
+    masterRole: string;
+    leadText: string;
+    text: string;
+  };
+}
+
+interface Props {
+  page: ServicePageData;
+}
+
+const { page } = Astro.props;
+---
+
+<BaseLayout title={page.siteMeta.title} description={page.siteMeta.description}>
+  <SiteHeader
+    logoSrc={companyInfo.logo}
+    menu={page.menu}
+    hours={companyInfo.hours}
+    phoneHref={companyInfo.phoneHref}
+    phoneDisplay={companyInfo.phoneDisplay}
+    messengers={messengerLinks}
+  />
+
+  <main>
+    <HeroSection {...page.hero} />
+
+    <ServicesSection
+      id="services"
+      items={page.services}
+      headingAccent={page.servicesHeading}
+    />
+
+    <ProcessSection steps={page.processSteps} text="Прозрачный процесс от заявки до гарантии" />
+
+    <TopicGallery
+      id="portfolio"
+      accent="Примеры"
+      title={page.galleryTitle}
+      text="Так выглядят типовые работы. Реальные фотографии добавим по мере съёмки объектов."
+      items={page.gallery}
+    />
+
+    <AdvantagesSection id="advantages" items={page.advantages} headingAccent={page.advantagesHeading} />
+
+    <ConsultationSection {...page.consultationLead} />
+
+    <QuizSection {...page.quiz} />
+
+    <FaqSection items={page.faq} />
+
+    <ContactsSection
+      id="contacts"
+      address={companyInfo.address}
+      hours={companyInfo.hours}
+      phoneDisplay={companyInfo.phoneDisplay}
+      phoneHref={companyInfo.phoneHref}
+      email={companyInfo.email}
+      requisitesUrl={contactsCard.requisitesUrl}
+      officePhotos={contactsCard.officePhotos}
+      mapEmbedUrl={contactsCard.mapEmbedUrl}
+      socialLinks={contactsCard.socialLinks}
+      NoteContent={ContactsNote}
+    />
+  </main>
+
+  <ContactModal contact={contactModal} />
+  <FloatingActions quizHref="#quiz" quizLabel="Вызвать мастера" priceHref="#services" priceLabel="Наши услуги" />
+  <SiteFooter
+    phoneDisplay={companyInfo.phoneDisplay}
+    phoneHref={companyInfo.phoneHref}
+    messengers={messengerLinks}
+  />
+  <PageScripts />
+</BaseLayout>

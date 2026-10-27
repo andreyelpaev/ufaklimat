@@ -1,0 +1,47 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  id?: string;
+  steps: ProcessStep[];
+  accent?: string;
+  title?: string;
+  text?: string;
+  sectionClass?: string;
+}
+
+const {
+  id = 'process',
+  steps,
+  accent = 'Как мы',
+  title = 'работаем',
+  text = '',
+  sectionClass = 'bg-white py-16',
+} = Astro.props;
+---
+
+<section id={id} class={sectionClass}>
+  <div class="site-container">
+    <SectionHeading accent={accent} title={title} description={text} />
+
+    <div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+      {
+        steps.map((step) => (
+          <div class="group relative">
+            <div class="mb-4 text-5xl font-bold text-brand-500/20 transition-colors group-hover:text-brand-500/40">
+              {step.number}
+            </div>
+            <h3 class="mb-3 text-xl font-semibold text-slate-900">{step.title}</h3>
+            <p class="text-base leading-relaxed text-slate-600">{step.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

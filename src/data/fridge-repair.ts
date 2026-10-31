@@ -84,17 +84,17 @@ export const processSteps = [
   },
 ];
 
-export const galleryTitle = 'наших работ по холодильникам';
+export const galleryTitle = 'типовых работ по холодильникам';
 
-export const gallery: { label: string; visual: VisualKind }[] = [
-  { label: 'Заправка фреоном', visual: 'fridge' },
-  { label: 'Замена компрессора', visual: 'fridge' },
-  { label: 'Устранение утечки фреона', visual: 'fridge' },
-  { label: 'Ремонт дренажной системы', visual: 'fridge' },
-  { label: 'Замена датчика оттайки', visual: 'fridge' },
-  { label: 'Чистка конденсатора', visual: 'fridge' },
-  { label: 'Замена терморегулятора', visual: 'fridge' },
-  { label: 'Ремонт морозильной камеры', visual: 'fridge' },
+export const gallery: { label: string; visual: VisualKind; image: string }[] = [
+  { label: 'Заправка фреоном', visual: 'fridge', image: '/images/repair/fridge-01.webp' },
+  { label: 'Замена компрессора', visual: 'fridge', image: '/images/repair/fridge-02.webp' },
+  { label: 'Устранение утечки фреона', visual: 'fridge', image: '/images/repair/fridge-03.webp' },
+  { label: 'Ремонт дренажной системы', visual: 'fridge', image: '/images/repair/fridge-04.webp' },
+  { label: 'Замена датчика оттайки', visual: 'fridge', image: '/images/repair/fridge-05.webp' },
+  { label: 'Чистка конденсатора', visual: 'fridge', image: '/images/repair/fridge-06.webp' },
+  { label: 'Замена терморегулятора', visual: 'fridge', image: '/images/repair/fridge-07.webp' },
+  { label: 'Ремонт морозильной камеры', visual: 'fridge', image: '/images/repair/fridge-08.webp' },
 ];
 
 export const advantagesHeading = 'Почему нам доверяют ремонт техники';

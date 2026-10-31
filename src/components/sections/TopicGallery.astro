@@ -6,6 +6,7 @@ import type { VisualKind } from '../../data/site';
 export interface TopicGalleryItem {
   label: string;
   visual?: VisualKind;
+  image?: string;
 }
 
 interface Props {
@@ -34,7 +35,14 @@ const {
       {
         items.map((item) => (
           <div data-reveal class="overflow-hidden rounded-2xl">
-            <TopicVisual visual={item.visual} label={item.label} />
+            {item.image ? (
+              <figure class="h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <img src={item.image} alt={item.label} class="aspect-square w-full object-cover" loading="lazy" decoding="async" />
+                <figcaption class="px-4 py-3 text-sm font-semibold text-slate-800">{item.label}</figcaption>
+              </figure>
+            ) : (
+              <TopicVisual visual={item.visual} label={item.label} />
+            )}
           </div>
         ))
       }

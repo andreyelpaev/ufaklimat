@@ -84,17 +84,17 @@ export const processSteps = [
   },
 ];
 
-export const galleryTitle = 'наших работ по кофемашинам';
+export const galleryTitle = 'типовых работ по кофемашинам';
 
-export const gallery: { label: string; visual: VisualKind }[] = [
-  { label: 'Замена помпы', visual: 'coffee' },
-  { label: 'Декальцинация бойлера', visual: 'coffee' },
-  { label: 'Чистка от кофейных масел', visual: 'coffee' },
-  { label: 'Замена прокладок', visual: 'coffee' },
-  { label: 'Ремонт клапана', visual: 'coffee' },
-  { label: 'Замена нагревателя', visual: 'coffee' },
-  { label: 'Ремонт платы управления', visual: 'coffee' },
-  { label: 'Устранение протечек', visual: 'coffee' },
+export const gallery: { label: string; visual: VisualKind; image: string }[] = [
+  { label: 'Замена помпы', visual: 'coffee', image: '/images/repair/coffee-01.webp' },
+  { label: 'Декальцинация бойлера', visual: 'coffee', image: '/images/repair/coffee-02.webp' },
+  { label: 'Чистка от кофейных масел', visual: 'coffee', image: '/images/repair/coffee-03.webp' },
+  { label: 'Замена прокладок', visual: 'coffee', image: '/images/repair/coffee-04.webp' },
+  { label: 'Ремонт клапана', visual: 'coffee', image: '/images/repair/coffee-05.webp' },
+  { label: 'Замена нагревателя', visual: 'coffee', image: '/images/repair/coffee-06.webp' },
+  { label: 'Ремонт платы управления', visual: 'coffee', image: '/images/repair/coffee-07.webp' },
+  { label: 'Устранение протечек', visual: 'coffee', image: '/images/repair/coffee-08.webp' },
 ];
 
 export const advantagesHeading = 'Почему нам доверяют ремонт техники';

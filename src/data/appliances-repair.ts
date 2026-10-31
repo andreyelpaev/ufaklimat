@@ -84,17 +84,17 @@ export const processSteps = [
   },
 ];
 
-export const galleryTitle = 'наших работ по бытовой технике';
+export const galleryTitle = 'типовых работ по бытовой технике';
 
-export const gallery: { label: string; visual: VisualKind }[] = [
-  { label: 'Замена подшипников', visual: 'washer' },
-  { label: 'Замена помпы', visual: 'washer' },
-  { label: 'Замена ТЭНа', visual: 'washer' },
-  { label: 'Ремонт манжеты люка', visual: 'washer' },
-  { label: 'Замена амортизаторов', visual: 'washer' },
-  { label: 'Ремонт модуля управления', visual: 'washer' },
-  { label: 'Чистка фильтров', visual: 'washer' },
-  { label: 'Замена анода бойлера', visual: 'washer' },
+export const gallery: { label: string; visual: VisualKind; image: string }[] = [
+  { label: 'Замена подшипников', visual: 'washer', image: '/images/repair/washer-01.webp' },
+  { label: 'Замена помпы', visual: 'washer', image: '/images/repair/washer-02.webp' },
+  { label: 'Замена ТЭНа', visual: 'washer', image: '/images/repair/washer-03.webp' },
+  { label: 'Ремонт манжеты люка', visual: 'washer', image: '/images/repair/washer-04.webp' },
+  { label: 'Замена амортизаторов', visual: 'washer', image: '/images/repair/washer-05.webp' },
+  { label: 'Ремонт модуля управления', visual: 'washer', image: '/images/repair/washer-06.webp' },
+  { label: 'Чистка фильтров', visual: 'washer', image: '/images/repair/washer-07.webp' },
+  { label: 'Ремонт узла барабана', visual: 'washer', image: '/images/repair/washer-08.webp' },
 ];
 
 export const advantagesHeading = 'Почему нам доверяют ремонт техники';

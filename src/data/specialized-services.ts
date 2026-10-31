@@ -84,17 +84,17 @@ export const processSteps = [
   },
 ];
 
-export const galleryTitle = 'наших работ по штроблению и сервису';
+export const galleryTitle = 'типовых работ по штроблению и сервису';
 
-export const gallery: { label: string; visual: VisualKind }[] = [
-  { label: 'Штробление под трассу', visual: 'ac-duct' },
-  { label: 'Заделка штробы', visual: 'ac-duct' },
-  { label: 'Чистка кассетного блока', visual: 'ac-duct' },
-  { label: 'Обслуживание дренажа', visual: 'ac-duct' },
-  { label: 'Диагностика VRF/VRV', visual: 'ac-duct' },
-  { label: 'Дозаправка системы', visual: 'ac-duct' },
-  { label: 'Чистка теплообменника', visual: 'ac-duct' },
-  { label: 'Замена компонентов', visual: 'ac-duct' },
+export const gallery: { label: string; visual: VisualKind; image: string }[] = [
+  { label: 'Штробление под трассу', visual: 'ac-duct', image: '/images/repair/ac-generated-01.webp' },
+  { label: 'Заделка штробы', visual: 'ac-duct', image: '/images/repair/ac-generated-02.webp' },
+  { label: 'Чистка кассетного блока', visual: 'ac-duct', image: '/images/repair/ac-generated-03.webp' },
+  { label: 'Обслуживание дренажа', visual: 'ac-duct', image: '/images/repair/ac-generated-04.webp' },
+  { label: 'Диагностика VRF/VRV', visual: 'ac-duct', image: '/images/repair/ac-generated-05.webp' },
+  { label: 'Дозаправка системы', visual: 'ac-duct', image: '/images/repair/ac-generated-06.webp' },
+  { label: 'Чистка теплообменника', visual: 'ac-duct', image: '/images/repair/ac-generated-07.webp' },
+  { label: 'Замена компонентов', visual: 'ac-duct', image: '/images/repair/ac-generated-08.webp' },
 ];
 
 export const advantagesHeading = 'Почему нам доверяют сложные работы';

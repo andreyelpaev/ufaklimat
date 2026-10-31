@@ -84,17 +84,17 @@ export const processSteps = [
   },
 ];
 
-export const galleryTitle = 'наших работ по плитам и духовкам';
+export const galleryTitle = 'типовых работ по плитам и духовкам';
 
-export const gallery: { label: string; visual: VisualKind }[] = [
-  { label: 'Замена конфорки', visual: 'stove' },
-  { label: 'Ремонт сенсорной панели', visual: 'stove' },
-  { label: 'Замена ТЭНа духовки', visual: 'stove' },
-  { label: 'Замена термостата', visual: 'stove' },
-  { label: 'Ремонт блока управления', visual: 'stove' },
-  { label: 'Замена таймера', visual: 'stove' },
-  { label: 'Ремонт гриля и конвекции', visual: 'stove' },
-  { label: 'Замена переключателей', visual: 'stove' },
+export const gallery: { label: string; visual: VisualKind; image: string }[] = [
+  { label: 'Замена конфорки', visual: 'stove', image: '/images/repair/stove-01.webp' },
+  { label: 'Ремонт сенсорной панели', visual: 'stove', image: '/images/repair/stove-02.webp' },
+  { label: 'Замена ТЭНа духовки', visual: 'stove', image: '/images/repair/stove-03.webp' },
+  { label: 'Замена термостата', visual: 'stove', image: '/images/repair/stove-04.webp' },
+  { label: 'Ремонт блока управления', visual: 'stove', image: '/images/repair/stove-05.webp' },
+  { label: 'Замена таймера', visual: 'stove', image: '/images/repair/stove-06.webp' },
+  { label: 'Ремонт гриля и конвекции', visual: 'stove', image: '/images/repair/stove-07.webp' },
+  { label: 'Замена переключателей', visual: 'stove', image: '/images/repair/stove-08.webp' },
 ];
 
 export const advantagesHeading = 'Почему нам доверяют ремонт техники';

@@ -55,6 +55,7 @@ export interface ServicePageHero {
 export interface ServicePageGalleryItem {
   label: string;
   visual?: VisualKind;
+  image?: string;
 }
 
 export interface ServicePageData {
@@ -117,13 +118,13 @@ const { page } = Astro.props;
       id="portfolio"
       accent="Примеры"
       title={page.galleryTitle}
-      text="Так выглядят типовые работы. Реальные фотографии добавим по мере съёмки объектов."
+      text="Иллюстрации типовых работ и этапов ремонта."
       items={page.gallery}
     />
 
     <AdvantagesSection id="advantages" items={page.advantages} headingAccent={page.advantagesHeading} />
 
-    <ConsultationSection {...page.consultationLead} />
+    <ConsultationSection {...page.consultationLead} masterImage={page.gallery[0]?.image} />
 
     <QuizSection {...page.quiz} />
 

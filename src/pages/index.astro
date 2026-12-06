@@ -37,11 +37,13 @@ import {
   products,
   promotions,
   reviews,
+  serviceLinks,
   services,
   siteMeta,
 } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { faqLd } from '../data/seo';
+import ServiceLinksSection from '../components/sections/ServiceLinksSection.astro';
 ---
 
 <BaseLayout title={siteMeta.title} description={siteMeta.description} jsonLd={[faqLd(faq)]}>
@@ -58,6 +60,7 @@ import { faqLd } from '../data/seo';
     <HeroSection {...hero} />
     <ServicesSection items={services} />
     <ProductsSection items={products} />
+    <ServiceLinksSection featured={serviceLinks.featured} repairs={serviceLinks.repairs} />
     <PartnersSection brands={partnerBrands} />
     <DownloadPriceSection {...priceLead} />
     <ImageGallerySection

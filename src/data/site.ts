@@ -32,6 +32,8 @@ import portfolioWallPassThrough01 from '../assets/portfolio-wall-pass-through-01
 export interface MenuItem {
   href: string;
   label: string;
+  /** Выделенный пункт (раздел для бизнеса). */
+  highlight?: boolean;
 }
 
 /** Тема иллюстрации-заглушки для услуг, где нет реальных фотографий техники. */
@@ -122,6 +124,7 @@ export const siteMeta = {
 export const menu: MenuItem[] = [
   { href: '#products', label: 'Каталог' },
   { href: '#deadlines', label: 'Услуги' },
+  { href: '/promyshlennye-sistemy/', label: 'Для бизнеса', highlight: true },
   { href: '#process', label: 'Портфолио' },
   { href: '#discount', label: 'Акции' },
   { href: '#otziv', label: 'Отзывы' },
@@ -133,6 +136,7 @@ export const menu: MenuItem[] = [
 /** Меню страниц отдельных услуг. Якоря совпадают с id секций в ServiceLandingLayout. */
 export const serviceMenu: MenuItem[] = [
   { href: '#services', label: 'Услуги' },
+  { href: '/promyshlennye-sistemy/', label: 'Для бизнеса', highlight: true },
   { href: '#process', label: 'Как работаем' },
   { href: '#portfolio', label: 'Портфолио' },
   { href: '#advantages', label: 'Преимущества' },
@@ -234,6 +238,32 @@ export const products: ProductItem[] = [
     href: '#contacts',
   },
 ];
+
+/** Блок «Для бизнеса и на этапе ремонта» на главной: внутренние ссылки на страницы услуг. */
+export const serviceLinks = {
+  featured: [
+    {
+      title: 'VRF/VRV, фанкойлы и полупромышленные системы',
+      text: 'Монтаж и обслуживание мультизональных систем, фанкойлов, кассетных, канальных и напольно-потолочных кондиционеров.',
+      note: 'Для офисов, магазинов, ресторанов и складов. Договор и смета для юрлиц.',
+      href: '/promyshlennye-sistemy/',
+      image: portfolioIndoorInstallWindow01.src,
+    },
+    {
+      title: 'Прокладка трасс на этапе ремонта',
+      text: 'Штробим стены и прокладываем трассу до чистовой отделки, а блоки ставим после ремонта — без переделок.',
+      note: 'Штробление от 500 ₽/м, гарантия на монтаж 2 года.',
+      href: '/promyshlennye-sistemy/#services',
+      image: portfolioImg20260608130938.src,
+    },
+  ],
+  repairs: [
+    { title: 'Холодильники', text: 'Бытовые и коммерческие, заправка фреоном', href: '/remont-holodilnikov/' },
+    { title: 'Стиральные и посудомоечные', text: 'А также сушильные машины и водонагреватели', href: '/remont-stiralnyh-mashin/' },
+    { title: 'Плиты и духовки', text: 'Варочные панели, индукционные плиты, духовые шкафы', href: '/remont-plity-i-duhovki/' },
+    { title: 'Кофемашины', text: 'Ремонт и чистка кофемашин и кофеварок', href: '/remont-kofevarok/' },
+  ],
+};
 
 export const partnerBrands: BrandItem[] = [
   {

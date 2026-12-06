@@ -12,6 +12,8 @@ interface Props {
 }
 
 const { logoSrc, menu, hours, phoneHref, phoneDisplay, messengers } = Astro.props;
+const featured = menu.find((item) => item.highlight);
+const navItems = menu.filter((item) => !item.highlight);
 
 const messengerClass = (label: string) => {
   const normalized = label.toLowerCase();
@@ -34,7 +36,7 @@ const messengerClass = (label: string) => {
 
 <header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white backdrop-blur">
   <div class="site-container flex items-center justify-between gap-2 py-4 sm:gap-4">
-    <a href="#" class="shrink-0">
+    <a href="/" class="shrink-0" aria-label="УфаКлимат — на главную">
       <img src={logoSrc} alt="УфаКлимат" class="h-16 w-auto min-[380px]:h-[84px] min-[480px]:h-24 sm:h-[108px] xl:h-20 2xl:h-24" loading="eager" />
     </a>
 
@@ -60,7 +62,7 @@ const messengerClass = (label: string) => {
 
     <nav class="hidden flex-1 xl:block">
       <ul class="flex flex-nowrap items-center justify-center gap-3 text-sm font-semibold text-slate-700 2xl:gap-5">
-        {menu.map((item) => (
+        {navItems.map((item) => (
           <li><a href={item.href} class="whitespace-nowrap transition hover:text-brand-600">{item.label}</a></li>
         ))}
       </ul>
@@ -96,6 +98,16 @@ const messengerClass = (label: string) => {
   <div class="hidden border-t border-slate-200 bg-slate-50 xl:block">
     <div class="site-container flex flex-wrap items-center justify-between gap-3 py-2 text-xs text-slate-600">
       <p><a href={phoneHref} class="font-semibold text-slate-700 hover:text-brand-600">{phoneDisplay}</a> • {hours}</p>
+      {featured && (
+        <a
+          href={featured.href}
+          class="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-4 py-1.5 font-semibold text-white shadow-[0_6px_18px_rgba(19,151,215,0.35)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(19,151,215,0.45)]"
+        >
+          <LucideIcon name="building-2" className="h-4 w-4" />
+          {featured.label}: VRF, фанкойлы, трассы
+          <span class="transition group-hover:translate-x-0.5">→</span>
+        </a>
+      )}
       <div class="flex items-center gap-3">
         {messengers.map((item) => (
           <a
@@ -118,7 +130,17 @@ const messengerClass = (label: string) => {
     <div class="site-container py-4">
       <ul class="space-y-2 text-sm font-semibold text-slate-700">
         {menu.map((item) => (
-          <li><a href={item.href} class="block rounded-lg px-3 py-2 hover:bg-slate-100">{item.label}</a></li>
+          <li>
+            {item.highlight ? (
+              <a href={item.href} class="flex items-center gap-2 rounded-lg bg-gradient-to-r from-brand-500 to-brand-700 px-3 py-2 text-white">
+                <LucideIcon name="building-2" className="h-4 w-4" />
+                {item.label}
+                <span class="ml-auto text-xs font-medium text-white/80">VRF, фанкойлы, трассы</span>
+              </a>
+            ) : (
+              <a href={item.href} class="block rounded-lg px-3 py-2 hover:bg-slate-100">{item.label}</a>
+            )}
+          </li>
         ))}
       </ul>
     </div>

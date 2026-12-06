@@ -1,5 +1,4 @@
 ---
-import faviconTab from '../assets/favicon-tab.png';
 import '../styles/global.css';
 
 interface Props {
@@ -22,8 +21,9 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
     {canonical && <meta property="og:url" content={canonical} />}
-    <link rel="icon" type="image/png" sizes="32x32" href={faviconTab.src} />
-    <link rel="shortcut icon" href={faviconTab.src} />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="120x120" href="/favicon-120.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"

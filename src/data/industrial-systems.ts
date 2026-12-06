@@ -126,8 +126,8 @@ export const gallery: { label: string; visual: VisualKind; image: string }[] = [
   { label: 'Трасса до чистовой отделки', visual: 'ac-duct', image: hiddenLineBeforeFinish.src },
   { label: 'Объект на этапе ремонта', visual: 'ac-duct', image: renovationSite.src },
   { label: 'Обслуживание кассетного блока', visual: 'ac-duct', image: portfolioFanCleaning01.src },
-  { label: 'Сервис на коммерческом объекте', visual: 'ac-duct', image: portfolioServiceHeight02.src },
-  { label: 'Работы на фасаде магазина', visual: 'ac-duct', image: portfolioServiceLadder01.src },
+  { label: 'Сервис на коммерческом объекте', visual: 'ac-duct', image: portfolioServiceLadder01.src },
+  { label: 'Работы на фасаде магазина', visual: 'ac-duct', image: portfolioServiceHeight02.src },
   { label: 'Проверка давления и заправка', visual: 'ac-duct', image: portfolioServiceFreon01.src },
 ];
 

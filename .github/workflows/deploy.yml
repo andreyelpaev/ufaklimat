@@ -48,3 +48,18 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    # Сообщаем Яндексу (IndexNow) об обновлённых страницах после публикации
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping IndexNow
+        run: |
+          sleep 30
+          URLS=$(curl -fsS https://ufaklimat.ru/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed -E 's#</?loc>##g' | jq -R . | jq -sc .)
+          echo "URLs: $URLS"
+          curl -sS -o /dev/null -w 'IndexNow: %{http_code}\n' -X POST https://yandex.com/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"ufaklimat.ru\",\"key\":\"0a8d75a32d072f20700a04bd58f36ebc\",\"keyLocation\":\"https://ufaklimat.ru/0a8d75a32d072f20700a04bd58f36ebc.txt\",\"urlList\":$URLS}"
+

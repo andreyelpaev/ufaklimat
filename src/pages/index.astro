@@ -41,9 +41,10 @@ import {
   siteMeta,
 } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { faqLd } from '../data/seo';
 ---
 
-<BaseLayout title={siteMeta.title} description={siteMeta.description}>
+<BaseLayout title={siteMeta.title} description={siteMeta.description} jsonLd={[faqLd(faq)]}>
   <SiteHeader
     logoSrc={companyInfo.logo}
     menu={menu}

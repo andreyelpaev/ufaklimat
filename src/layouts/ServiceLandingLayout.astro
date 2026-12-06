@@ -16,6 +16,7 @@ import ServicesSection from '../components/sections/ServicesSection.astro';
 import TopicGallery from '../components/sections/TopicGallery.astro';
 
 import BaseLayout from './BaseLayout.astro';
+import { breadcrumbsLd, faqLd, serviceLd } from '../data/seo';
 
 import {
   companyInfo,
@@ -91,9 +92,24 @@ interface Props {
 }
 
 const { page } = Astro.props;
+const serviceName = page.siteMeta.title.split('|')[0].trim().replace(/ в Уфе$/, '');
+const jsonLd = [
+  breadcrumbsLd([
+    { name: 'Главная', path: '/' },
+    { name: serviceName, path: Astro.url.pathname },
+  ]),
+  serviceLd({
+    name: serviceName,
+    description: page.siteMeta.description,
+    path: Astro.url.pathname,
+    // цену указываем, только если плашка цены относится к самой услуге (а не к обслуживанию и т.п.)
+    price: /ремонт|монтаж/i.test(page.hero.priceLabel) ? page.hero.priceValue : undefined,
+  }),
+  faqLd(page.faq),
+];
 ---
 
-<BaseLayout title={page.siteMeta.title} description={page.siteMeta.description}>
+<BaseLayout title={page.siteMeta.title} description={page.siteMeta.description} jsonLd={jsonLd}>
   <SiteHeader
     logoSrc={companyInfo.logo}
     menu={page.menu}

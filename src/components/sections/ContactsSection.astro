@@ -55,14 +55,22 @@ const socialClass = (label: string) => {
         Наши <b>контакты</b>
       </h2>
       <RichTextBlock Content={NoteContent} className="mt-5" />
-      <div class="mt-5 space-y-3 text-slate-700">
-        <p><b>Адрес:</b> {address}</p>
+      <div class="mt-5 space-y-3 text-slate-700" itemscope itemtype="https://schema.org/LocalBusiness">
+        <meta itemprop="name" content="УфаКлимат" />
+        <meta itemprop="url" content="https://ufaklimat.ru/" />
+        <meta itemprop="openingHours" content="Mo-Su 00:00-23:59" />
+        <p itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+          <b>Адрес:</b> <span>{address}</span>
+          <meta itemprop="streetAddress" content="проспект Октября, 66а" />
+          <meta itemprop="addressLocality" content="Уфа" />
+          <meta itemprop="addressCountry" content="RU" />
+        </p>
         <p><b>График:</b> {hours}</p>
         <p>
-          <b>Телефон:</b> <a href={phoneHref} class="text-brand-600">{phoneDisplay}</a>
+          <b>Телефон:</b> <a href={phoneHref} class="text-brand-600" itemprop="telephone">{phoneDisplay}</a>
         </p>
         <p>
-          <b>Email:</b> <a href={`mailto:${email}`} class="text-brand-600">{email}</a>
+          <b>Email:</b> <a href={`mailto:${email}`} class="text-brand-600" itemprop="email">{email}</a>
         </p>
       </div>
       <div class="mt-5 flex flex-wrap items-center gap-3">

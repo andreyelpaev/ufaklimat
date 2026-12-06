@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Метки рекламы и аналитики не создают новых страниц
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&match&yclid&ysclid&gclid&fbclid
+
 Sitemap: https://ufaklimat.ru/sitemap.xml

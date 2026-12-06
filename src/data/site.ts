@@ -153,7 +153,7 @@ export const companyInfo = {
 export const messengerLinks: ContactLink[] = [
   { label: 'WhatsApp', href: companyInfo.whatsappHref },
   { label: 'Telegram', href: 'https://ttttt.me/ufaklimat02' },
-  { label: 'MAX', href: 'https://max.ru/u/f9LHodD0cOJPU0NNALEOi6IAuL-oe3LjqmXgO_bAI413yFEMCJpP-r332y8' },
+  { label: 'MAX', href: 'https://max.ru/u/f9LHodD0cOKZaylYI86S4IPK6s3dHxJBdOJoDJPiRlm_O2CzJlM4gOf-bVc' },
 ];
 
 export const contactModal: ContactModalData = {
@@ -163,7 +163,7 @@ export const contactModal: ContactModalData = {
   phoneHref: companyInfo.phoneHref,
   whatsappHref: companyInfo.whatsappHref,
   telegramHref: 'https://ttttt.me/ufaklimat02',
-  maxHref: 'https://max.ru/u/f9LHodD0cOJPU0NNALEOi6IAuL-oe3LjqmXgO_bAI413yFEMCJpP-r332y8',
+  maxHref: 'https://max.ru/u/f9LHodD0cOKZaylYI86S4IPK6s3dHxJBdOJoDJPiRlm_O2CzJlM4gOf-bVc',
 };
 
 export const hero = {
@@ -406,7 +406,7 @@ export const contactsCard = {
     },
     {
       label: 'MAX',
-      href: 'https://max.ru/u/f9LHodD0cOJPU0NNALEOi6IAuL-oe3LjqmXgO_bAI413yFEMCJpP-r332y8',
+      href: 'https://max.ru/u/f9LHodD0cOKZaylYI86S4IPK6s3dHxJBdOJoDJPiRlm_O2CzJlM4gOf-bVc',
       icon: 'messages-square',
       shortLabel: 'MAX',
     },

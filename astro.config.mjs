@@ -6,4 +6,7 @@ export default defineConfig({
   output: 'static',
   site: 'https://ufa-klimat.ru',
   integrations: [tailwind(), mdx()],
+  redirects: {
+    '/shtroblenie-i-obsluzhivanie': '/promyshlennye-sistemy',
+  },
 });

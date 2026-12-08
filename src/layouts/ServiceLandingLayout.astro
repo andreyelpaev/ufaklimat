@@ -162,7 +162,7 @@ const jsonLd = [
   </main>
 
   <ContactModal contact={contactModal} />
-  <FloatingActions quizHref="#quiz" quizLabel="Вызвать мастера" priceHref="#services" priceLabel="Наши услуги" />
+  <FloatingActions quizHref="#quiz" quizLabel={page.quiz.submitLabel} priceHref="#services" priceLabel="Наши услуги" />
   <SiteFooter
     phoneDisplay={companyInfo.phoneDisplay}
     phoneHref={companyInfo.phoneHref}

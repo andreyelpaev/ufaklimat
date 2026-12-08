@@ -196,7 +196,7 @@ export const quiz: {
   accent: 'Опишите объект',
   title: 'и получите смету',
   description: 'Ответьте на несколько вопросов — перезвоним, уточним детали и договоримся о выезде',
-  submitLabel: 'Получить смету',
+  submitLabel: 'Рассчитать проект',
 };
 
 export const faq: FaqItem[] = [

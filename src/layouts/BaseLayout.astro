@@ -1,5 +1,6 @@
 ---
 import logo from '../assets/logo.webp';
+import LeadFormScript from '../components/LeadFormScript.astro';
 import { organizationLd } from '../data/seo';
 import '../styles/global.css';
 
@@ -66,5 +67,6 @@ const structuredData = [organizationLd(), ...jsonLd];
   <body>
     <noscript><div><img src="https://mc.yandex.ru/watch/109336991" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <slot />
+    <LeadFormScript />
   </body>
 </html>

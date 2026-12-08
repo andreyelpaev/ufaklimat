@@ -28,7 +28,7 @@ const {
 <section id="quiz" class="bg-slate-50 py-16">
   <div class="site-container">
     <SectionHeading accent={accent} title={title} description={description} />
-    <form data-reveal class="mt-8 grid gap-4 rounded-3xl bg-white p-6 shadow-soft md:grid-cols-2">
+    <form data-reveal data-lead-form={accent} class="mt-8 grid gap-4 rounded-3xl bg-white p-6 shadow-soft md:grid-cols-2">
       {
         fields.map((field, index) => (
           <label
@@ -38,7 +38,7 @@ const {
             ]}
           >
             {field.label}
-            <select class="rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-brand-500">
+            <select data-lead-answer={field.label} class="rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-brand-500">
               {field.options.map((option) => (
                 <option>{option}</option>
               ))}
@@ -50,17 +50,25 @@ const {
         {phoneLabel}
         <input
           type="tel"
+          name="phone"
+          required
+          autocomplete="tel"
+          inputmode="tel"
           placeholder="+7 (___) ___-__-__"
           class="rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-brand-500"
         />
       </label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
       <button
-        type="button"
-        data-contact-modal-trigger
-        class="rounded-xl bg-brand-500 px-6 py-3 font-semibold text-white transition hover:bg-brand-600 md:col-span-2"
+        type="submit"
+        class="rounded-xl bg-brand-500 px-6 py-3 font-semibold text-white transition hover:bg-brand-600 disabled:opacity-70 md:col-span-2"
       >
         {submitLabel}
       </button>
+      <p data-lead-status hidden class="text-sm font-medium text-emerald-700 data-[state=error]:text-red-600 md:col-span-2"></p>
+      <p class="text-xs leading-5 text-slate-500 md:col-span-2">
+        Нажимая кнопку, вы соглашаетесь с <a href="/politika-konfidencialnosti/" class="underline">обработкой персональных данных</a>.
+      </p>
     </form>
   </div>
 </section>

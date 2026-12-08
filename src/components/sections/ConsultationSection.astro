@@ -60,24 +60,34 @@ const {
       <p class="mt-4 max-w-xl text-base leading-7 text-slate-300">
         {text}
       </p>
-      <form class="mt-6 grid gap-3 rounded-2xl bg-white/10 p-5 backdrop-blur">
+      <form data-lead-form="Консультация" class="mt-6 grid gap-3 rounded-2xl bg-white/10 p-5 backdrop-blur">
         <input
           type="text"
+          name="name"
+          autocomplete="name"
           placeholder="Ваше имя"
           class="rounded-xl border border-white/40 bg-transparent px-4 py-3 text-white placeholder:text-white/70 outline-none"
         />
         <input
           type="tel"
+          name="phone"
+          required
+          autocomplete="tel"
+          inputmode="tel"
           placeholder="Ваш номер телефона"
           class="rounded-xl border border-white/40 bg-transparent px-4 py-3 text-white placeholder:text-white/70 outline-none"
         />
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
         <button
-          type="button"
-          data-contact-modal-trigger
-          class="rounded-xl bg-brand-500 px-6 py-3 font-semibold text-white hover:bg-brand-600"
+          type="submit"
+          class="rounded-xl bg-brand-500 px-6 py-3 font-semibold text-white hover:bg-brand-600 disabled:opacity-70"
         >
           Перезвоните мне
         </button>
+        <p data-lead-status hidden class="text-sm font-medium text-white data-[state=error]:text-amber-300"></p>
+        <p class="text-xs leading-5 text-white/60">
+          Нажимая кнопку, вы соглашаетесь с <a href="/politika-konfidencialnosti/" class="underline">обработкой персональных данных</a>.
+        </p>
       </form>
     </div>
   </div>

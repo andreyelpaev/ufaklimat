@@ -72,5 +72,31 @@ const { contact } = Astro.props;
         Написать в MAX
       </a>
     </div>
+
+    <form data-lead-form="Окно контактов" class="mt-6 grid gap-2 border-t border-slate-200 pt-5">
+      <p class="text-sm font-semibold text-slate-700">Или оставьте номер — перезвоним сами</p>
+      <div class="flex gap-2">
+        <input
+          type="tel"
+          name="phone"
+          required
+          autocomplete="tel"
+          inputmode="tel"
+          placeholder="+7 (___) ___-__-__"
+          class="min-w-0 flex-1 rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-brand-500"
+        />
+        <button
+          type="submit"
+          class="shrink-0 rounded-xl bg-slate-900 px-4 py-3 font-semibold text-white transition hover:bg-slate-700 disabled:opacity-70"
+        >
+          Жду звонка
+        </button>
+      </div>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+      <p data-lead-status hidden class="text-sm font-medium text-emerald-700 data-[state=error]:text-red-600"></p>
+      <p class="text-xs leading-5 text-slate-500">
+        Нажимая кнопку, вы соглашаетесь с <a href="/politika-konfidencialnosti/" class="underline">обработкой персональных данных</a>.
+      </p>
+    </form>
   </div>
 </div>

@@ -1,0 +1,73 @@
+---
+import PageScripts from '../components/PageScripts.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { companyInfo, menu, messengerLinks } from '../data/site';
+---
+
+<BaseLayout
+  title="Политика обработки персональных данных — УфаКлимат"
+  description="Как УфаКлимат обрабатывает имя и номер телефона, оставленные в формах на сайте ufaklimat.ru."
+>
+  <SiteHeader
+    logoSrc={companyInfo.logo}
+    menu={menu}
+    hours={companyInfo.hours}
+    phoneHref={companyInfo.phoneHref}
+    phoneDisplay={companyInfo.phoneDisplay}
+    messengers={messengerLinks}
+  />
+
+  <main class="site-container max-w-3xl py-16 text-slate-700">
+    <h1 class="text-3xl font-semibold text-slate-900 md:text-4xl">Политика обработки персональных данных</h1>
+    <div class="mt-8 grid gap-6 leading-7">
+      <section>
+        <h2 class="text-xl font-semibold text-slate-900">1. Кто обрабатывает данные</h2>
+        <p class="mt-2">
+          Оператор персональных данных — сервис УфаКлимат (Уфа, проспект Октября, 66а), телефон
+          <a class="underline" href={companyInfo.phoneHref}>{companyInfo.phoneDisplay}</a>, электронная почта
+          <a class="underline" href={`mailto:${companyInfo.email}`}>{companyInfo.email}</a>.
+        </p>
+      </section>
+      <section>
+        <h2 class="text-xl font-semibold text-slate-900">2. Какие данные мы получаем</h2>
+        <p class="mt-2">
+          Имя и номер телефона, которые вы указываете в форме, ответы на вопросы формы, адрес страницы, с которой
+          отправлена заявка, и метки рекламного источника. Сайт также использует сервис Яндекс Метрика, который
+          собирает обезличенные данные о посещениях (cookie, IP-адрес, сведения о браузере).
+        </p>
+      </section>
+      <section>
+        <h2 class="text-xl font-semibold text-slate-900">3. Зачем</h2>
+        <p class="mt-2">
+          Чтобы перезвонить вам, ответить на вопрос, рассчитать стоимость и выполнить работы. Данные Метрики — чтобы
+          понимать, как работает сайт и реклама. Мы не передаём ваши данные третьим лицам для рекламы и рассылок.
+        </p>
+      </section>
+      <section>
+        <h2 class="text-xl font-semibold text-slate-900">4. Как и сколько храним</h2>
+        <p class="mt-2">
+          Заявка передаётся в рабочий чат сотрудников, которые с вами свяжутся. Данные хранятся, пока это нужно для
+          работы с вашим обращением, и не дольше трёх лет.
+        </p>
+      </section>
+      <section>
+        <h2 class="text-xl font-semibold text-slate-900">5. Ваши права</h2>
+        <p class="mt-2">
+          Вы можете узнать, какие ваши данные у нас есть, попросить исправить или удалить их и отозвать согласие —
+          напишите на <a class="underline" href={`mailto:${companyInfo.email}`}>{companyInfo.email}</a> или позвоните.
+          Отправляя форму на сайте, вы даёте согласие на обработку данных на условиях этой политики
+          (Федеральный закон № 152-ФЗ «О персональных данных»).
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <SiteFooter
+    phoneDisplay={companyInfo.phoneDisplay}
+    phoneHref={companyInfo.phoneHref}
+    messengers={messengerLinks}
+  />
+  <PageScripts />
+</BaseLayout>

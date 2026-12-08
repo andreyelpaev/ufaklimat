@@ -1,0 +1,97 @@
+---
+import { companyInfo, leadEndpoint } from '../data/site';
+
+const phoneDisplay = companyInfo.phoneDisplay;
+---
+
+<script is:inline define:vars={{ leadEndpoint, phoneDisplay }}>
+  // UTM запоминаем с первой страницы визита: после перехода по сайту их уже нет в адресе.
+  try {
+    const params = new URLSearchParams(location.search);
+    if (params.get('utm_source')) {
+      const utm = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((k) => {
+        if (params.get(k)) utm[k] = params.get(k);
+      });
+      sessionStorage.setItem('lead_utm', JSON.stringify(utm));
+    }
+  } catch (_) {}
+
+  const pageTitle = () => (document.querySelector('h1')?.textContent || document.title).replace(/\s+/g, ' ').trim();
+
+  // WhatsApp открывается с готовым текстом — человеку проще отправить первое сообщение.
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach((a) => {
+    const url = new URL(a.href);
+    const topic = pageTitle().replace(/\s+от\s+[\d\s]+₽.*$/, '');
+    url.searchParams.set('text', `Здравствуйте! Пишу с сайта ufaklimat.ru (${topic}). `);
+    a.href = url.toString();
+  });
+
+  const goal = (name) => {
+    try { window.ym && ym(109336991, 'reachGoal', name); } catch (_) {}
+  };
+
+  document.querySelectorAll('form[data-lead-form]').forEach((form) => {
+    const status = form.querySelector('[data-lead-status]');
+    const button = form.querySelector('button[type="submit"]');
+    const setStatus = (text, ok) => {
+      if (!status) return;
+      status.textContent = text;
+      status.hidden = false;
+      status.dataset.state = ok ? 'ok' : 'error';
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const phone = String(data.get('phone') || '').trim();
+      if (phone.replace(/\D/g, '').length < 10) {
+        setStatus('Проверьте номер телефона: нужно 10–11 цифр.', false);
+        form.querySelector('[name="phone"]')?.focus();
+        return;
+      }
+      const answers = Array.from(form.querySelectorAll('[data-lead-answer]')).map((el) => ({
+        label: el.dataset.leadAnswer,
+        value: el.value,
+      }));
+      let utm = {};
+      try { utm = JSON.parse(sessionStorage.getItem('lead_utm') || '{}'); } catch (_) {}
+
+      button.disabled = true;
+      const label = button.textContent;
+      button.textContent = 'Отправляем…';
+      try {
+        const res = await fetch(leadEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            form: form.dataset.leadForm,
+            title: pageTitle(),
+            page: location.href,
+            name: String(data.get('name') || '').trim(),
+            phone,
+            answers,
+            utm,
+            website: String(data.get('website') || ''),
+          }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        goal('lead_form');
+        // общая цель для Директа: не чаще раза за сессию, как и клики по телефону и мессенджерам
+        try {
+          if (!sessionStorage.getItem('ym_contact')) {
+            sessionStorage.setItem('ym_contact', '1');
+            goal('contact');
+          }
+        } catch (_) { goal('contact'); }
+        form.reset();
+        setStatus('Спасибо! Заявка отправлена, скоро перезвоним.', true);
+        button.textContent = 'Заявка отправлена';
+      } catch (_) {
+        setStatus(`Не получилось отправить заявку. Позвоните нам: ${phoneDisplay}`, false);
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  });
+</script>

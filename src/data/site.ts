@@ -154,6 +154,9 @@ export const companyInfo = {
   email: 'ufa-klimat@bk.ru',
 };
 
+/** Приём заявок с форм: бот в кластере пересылает их в рабочий чат Telegram. */
+export const leadEndpoint = 'https://ufk-leads.tetacom.dev/lead';
+
 export const messengerLinks: ContactLink[] = [
   { label: 'WhatsApp', href: companyInfo.whatsappHref },
   { label: 'Telegram', href: 'https://ttttt.me/ufaklimat02' },

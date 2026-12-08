@@ -1,52 +1,146 @@
 ---
+import LucideIcon from './LucideIcon.astro';
+import { companyInfo, messengerLinks } from '../data/site';
+
 interface Props {
-  quizHref?: string;
-  priceHref?: string;
-  quizLabel?: string;
-  priceLabel?: string;
+  /** Надпись главной кнопки; кнопка открывает окно контактов с формой обратного звонка. */
+  ctaLabel?: string;
 }
 
-const { quizHref, priceHref, quizLabel = 'Калькулятор', priceLabel = '3 решения' } = Astro.props;
+const { ctaLabel = 'Оставить заявку' } = Astro.props;
 
-const hasQuiz = Boolean(quizHref);
-const hasPrice = Boolean(priceHref);
-const isVisible = hasQuiz || hasPrice;
+// Цвета и значки мессенджеров; порядок — как в messengerLinks.
+const style: Record<string, { bg: string; short: string; icon?: 'messages-square' | 'send' }> = {
+  WhatsApp: { bg: 'bg-emerald-500 hover:bg-emerald-600', short: 'WA', icon: 'messages-square' },
+  Telegram: { bg: 'bg-sky-500 hover:bg-sky-600', short: 'TG', icon: 'send' },
+  MAX: { bg: 'bg-blue-600 hover:bg-blue-700', short: 'MAX' },
+};
+const messengers = messengerLinks.map((m) => ({ ...m, ...(style[m.label] ?? { bg: 'bg-slate-700', short: m.label }) }));
 ---
 
-{
-  isVisible && (
-    <section class="fixed inset-x-3 bottom-3 z-40 grid gap-2 rounded-2xl bg-white/95 p-2 shadow-soft backdrop-blur md:hidden" style={hasQuiz && hasPrice ? 'grid-cols-2' : 'grid-cols-1'}>
-      {hasQuiz && (
-        <a href={quizHref} data-contact-modal-trigger class="rounded-xl bg-brand-500 px-4 py-2 text-center text-sm font-semibold text-white">
-          {quizLabel}
-        </a>
-      )}
-      {hasPrice && (
-        <a
-          href={priceHref}
-          data-contact-modal-trigger
-          class="rounded-xl border border-brand-500 px-4 py-2 text-center text-sm font-semibold text-brand-600"
-        >
-          {priceLabel}
-        </a>
-      )}
-    </section>
-  )
-}
+<!-- Телефон: нижняя панель — звонок, мессенджеры и главная кнопка -->
+<div
+  data-floating-actions
+  class="floating-actions fixed inset-x-3 bottom-3 z-40 flex items-center gap-1.5 rounded-[1.4rem] border border-white/60 bg-white/90 p-2 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.45)] backdrop-blur-md md:hidden"
+  style="margin-bottom: env(safe-area-inset-bottom);"
+>
+  <a
+    href={companyInfo.phoneHref}
+    aria-label={`Позвонить: ${companyInfo.phoneDisplay}`}
+    class="fab-pulse relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white"
+  >
+    <LucideIcon name="phone-call" className="h-5 w-5" />
+  </a>
+  {
+    messengers.map((m) => (
+      <a
+        href={m.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Написать в ${m.label}`}
+        class:list={['inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white transition', m.bg]}
+      >
+        {m.icon ? <LucideIcon name={m.icon} className="h-5 w-5" /> : <span class="text-[11px] font-bold">{m.short}</span>}
+      </a>
+    ))
+  }
+  <button
+    type="button"
+    data-contact-modal-trigger
+    class="fab-glint relative h-10 min-w-0 flex-1 overflow-hidden rounded-full bg-brand-500 px-2 text-[13px] font-semibold leading-tight text-white"
+  >
+    <span class="relative z-10 block">{ctaLabel}</span>
+  </button>
+</div>
+<!-- запас снизу, чтобы панель не закрывала подвал -->
+<div class="h-20 md:hidden" aria-hidden="true"></div>
 
-{
-  isVisible && (
-    <section class="fixed bottom-5 right-5 z-40 hidden flex-col gap-2 md:flex">
-      {hasQuiz && (
-        <a href={quizHref} data-contact-modal-trigger class="rounded-xl bg-brand-500 px-4 py-3 text-sm font-semibold text-white shadow-soft">
-          {quizLabel}
-        </a>
-      )}
-      {hasPrice && (
-        <a href={priceHref} data-contact-modal-trigger class="rounded-xl bg-white px-4 py-3 text-sm font-semibold text-brand-600 shadow-soft">
-          {priceLabel}
-        </a>
-      )}
-    </section>
-  )
-}
+<!-- Компьютер: мессенджеры с подписями при наведении и главная кнопка с пульсом -->
+<div data-floating-actions class="floating-actions fixed bottom-6 right-6 z-40 hidden flex-col items-end gap-3 md:flex">
+  {
+    [{ label: companyInfo.phoneDisplay, href: companyInfo.phoneHref, bg: 'bg-slate-900 hover:bg-slate-700', icon: 'phone-call' as const, short: '' }, ...messengers].map((m) => (
+      <a
+        href={m.href}
+        {...(m.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        class="group flex items-center gap-3"
+        aria-label={m.href.startsWith('tel:') ? `Позвонить: ${m.label}` : `Написать в ${m.label}`}
+      >
+        <span class="pointer-events-none translate-x-2 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-slate-800 opacity-0 shadow-soft transition group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+          {m.href.startsWith('tel:') ? m.label : `Написать в ${m.label}`}
+        </span>
+        <span class:list={['inline-flex h-12 w-12 items-center justify-center rounded-full text-white shadow-soft transition group-hover:scale-110', m.bg]}>
+          {m.icon ? <LucideIcon name={m.icon} className="h-5 w-5" /> : <span class="text-xs font-bold">{m.short}</span>}
+        </span>
+      </a>
+    ))
+  }
+  <button
+    type="button"
+    data-contact-modal-trigger
+    class="fab-pulse fab-glint relative flex items-center gap-2 overflow-hidden rounded-full bg-brand-500 py-3.5 pl-5 pr-6 font-semibold text-white shadow-[0_14px_36px_-10px_rgba(14,165,233,0.8)] transition hover:bg-brand-600"
+  >
+    <LucideIcon name="phone-call" className="relative z-10 h-5 w-5" />
+    <span class="relative z-10">{ctaLabel}</span>
+  </button>
+</div>
+
+<style>
+  .floating-actions {
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .floating-actions[data-hidden] {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    pointer-events: none;
+  }
+  /* Мягкое кольцо вокруг кнопки — привлекает внимание, но не мигает */
+  .fab-pulse::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.55);
+    animation: fab-ring 2.6s ease-out infinite;
+    pointer-events: none;
+  }
+  /* Блик, пробегающий по главной кнопке */
+  .fab-glint::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+    animation: fab-glint 4.5s ease-in-out infinite;
+  }
+  @keyframes fab-ring {
+    0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.55); }
+    70%, 100% { box-shadow: 0 0 0 14px rgba(14, 165, 233, 0); }
+  }
+  @keyframes fab-glint {
+    0%, 60% { transform: translateX(-120%); }
+    85%, 100% { transform: translateX(120%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fab-pulse::after,
+    .fab-glint::before {
+      animation: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  // Кнопки выезжают через полсекунды после загрузки и прячутся, пока на экране форма заявки,
+  // чтобы не закрывать поля ввода.
+  (() => {
+    const bars = document.querySelectorAll('[data-floating-actions]');
+    const targets = document.querySelectorAll('form[data-lead-form]:not(#contact-modal form)');
+    bars.forEach((bar) => bar.setAttribute('data-hidden', ''));
+    setTimeout(() => bars.forEach((bar) => bar.removeAttribute('data-hidden')), 600);
+    if (!bars.length || !('IntersectionObserver' in window)) return;
+    const visible = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      bars.forEach((bar) => bar.toggleAttribute('data-hidden', visible.size > 0));
+    }, { threshold: 0.25 });
+    targets.forEach((t) => io.observe(t));
+  })();
+</script>

@@ -156,6 +156,8 @@ export const companyInfo = {
 
 /** Приём заявок с форм: бот в кластере пересылает их в рабочий чат Telegram. */
 export const leadEndpoint = 'https://ufk-leads.tetacom.dev/lead';
+/** Публичный ключ Yandex SmartCaptcha (невидимый режим) для защиты форм от ботов. */
+export const captchaSiteKey = 'ysc1_2dgld3MzWEK6aYWsLr8YDe3Fkw7APcatXQvsggWL4fd519df';
 
 export const messengerLinks: ContactLink[] = [
   { label: 'WhatsApp', href: companyInfo.whatsappHref },

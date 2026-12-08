@@ -1,10 +1,50 @@
 ---
-import { companyInfo, leadEndpoint } from '../data/site';
+import { captchaSiteKey, companyInfo, leadEndpoint } from '../data/site';
 
 const phoneDisplay = companyInfo.phoneDisplay;
 ---
 
-<script is:inline define:vars={{ leadEndpoint, phoneDisplay }}>
+<script is:inline define:vars={{ leadEndpoint, phoneDisplay, captchaSiteKey }}>
+  const pageLoadedAt = Date.now();
+
+  // Невидимая Yandex SmartCaptcha: обычный посетитель её не замечает, подозрительному показывается задание.
+  // Скрипт грузим, только когда человек начал заполнять форму, чтобы не замедлять страницу.
+  let captchaReady = null;
+  const loadCaptcha = () => {
+    if (captchaReady) return captchaReady;
+    captchaReady = new Promise((resolve) => {
+      window.__ufkCaptchaLoaded = () => resolve(window.smartCaptcha);
+      const s = document.createElement('script');
+      s.src = 'https://smartcaptcha.yandexcloud.net/captcha.js?render=onload&onload=__ufkCaptchaLoaded';
+      s.defer = true;
+      s.onerror = () => resolve(null);
+      document.head.appendChild(s);
+      setTimeout(() => resolve(window.smartCaptcha || null), 8000);
+    });
+    return captchaReady;
+  };
+  // Токен для конкретной формы; null — капча недоступна (блокировщик рекламы), заявку всё равно отправляем.
+  const captchaToken = async (form) => {
+    const sc = await loadCaptcha();
+    if (!sc) return null;
+    return new Promise((resolve) => {
+      if (form.__captchaId === undefined) {
+        const box = document.createElement('div');
+        form.appendChild(box);
+        form.__captchaId = sc.render(box, {
+          sitekey: captchaSiteKey,
+          invisible: true,
+          hideShield: true,
+          hl: 'ru',
+          callback: (token) => form.__captchaResolve?.(token),
+        });
+      }
+      form.__captchaResolve = (token) => { form.__captchaResolve = null; resolve(token); };
+      sc.subscribe?.(form.__captchaId, 'challenge-hidden', () => form.__captchaResolve?.(''));
+      sc.execute(form.__captchaId);
+    });
+  };
+
   // UTM запоминаем с первой страницы визита: после перехода по сайту их уже нет в адресе.
   try {
     const params = new URLSearchParams(location.search);
@@ -32,6 +72,7 @@ const phoneDisplay = companyInfo.phoneDisplay;
   };
 
   document.querySelectorAll('form[data-lead-form]').forEach((form) => {
+    form.addEventListener('focusin', loadCaptcha, { once: true });
     const status = form.querySelector('[data-lead-status]');
     const button = form.querySelector('button[type="submit"]');
     const setStatus = (text, ok) => {
@@ -61,6 +102,14 @@ const phoneDisplay = companyInfo.phoneDisplay;
       const label = button.textContent;
       button.textContent = 'Отправляем…';
       try {
+        const captcha = await captchaToken(form);
+        if (captcha === '') {
+          // посетитель закрыл задание капчи, не решив его
+          button.disabled = false;
+          button.textContent = label;
+          setStatus('Подтвердите, что вы не робот, и отправьте ещё раз.', false);
+          return;
+        }
         const res = await fetch(leadEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -73,8 +122,17 @@ const phoneDisplay = companyInfo.phoneDisplay;
             answers,
             utm,
             website: String(data.get('website') || ''),
+            elapsed: (Date.now() - pageLoadedAt) / 1000,
+            captcha,
           }),
         });
+        if (res.status === 403) {
+          if (form.__captchaId !== undefined) window.smartCaptcha?.reset(form.__captchaId);
+          button.disabled = false;
+          button.textContent = label;
+          setStatus('Проверка от ботов не пройдена. Попробуйте ещё раз или позвоните нам.', false);
+          return;
+        }
         if (!res.ok) throw new Error(String(res.status));
         goal('lead_form');
         // общая цель для Директа: не чаще раза за сессию, как и клики по телефону и мессенджерам

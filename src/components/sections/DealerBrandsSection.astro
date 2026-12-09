@@ -1,5 +1,11 @@
 ---
 import { dealerBrands } from '../../data/site';
+
+interface Props {
+  title?: string;
+}
+
+const { title = 'Продаём и устанавливаем кондиционеры' } = Astro.props;
 ---
 
 <!-- Бренды, у которых мы официальные дилеры: отвечает на запросы с названием марки -->
@@ -7,7 +13,7 @@ import { dealerBrands } from '../../data/site';
   <div class="site-container">
     <div data-reveal class="rounded-3xl border border-brand-200 bg-white px-6 py-8 text-center shadow-soft md:px-10">
       <p class="text-xs font-semibold uppercase tracking-[0.24em] text-brand-500">Официальный дилер</p>
-      <h2 class="mt-2 text-2xl font-semibold text-slate-900 md:text-3xl">Продаём и устанавливаем кондиционеры</h2>
+      <h2 class="mt-2 text-2xl font-semibold text-slate-900 md:text-3xl">{title}</h2>
       <ul class="mt-6 flex flex-wrap justify-center gap-3">
         {
           dealerBrands.map((brand) => (

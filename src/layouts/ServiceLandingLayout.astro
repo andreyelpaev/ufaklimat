@@ -81,6 +81,7 @@ export interface ServicePageData {
   faq: FaqItem[];
   /** Показать блок брендов, у которых мы дилеры (страницы продажи). */
   showDealerBrands?: boolean;
+  dealerBrandsTitle?: string;
   consultationLead: {
     masterVisual: VisualKind;
     masterName: string;
@@ -125,7 +126,7 @@ const jsonLd = [
   <main>
     <HeroSection {...page.hero} />
 
-    {page.showDealerBrands && <DealerBrandsSection />}
+    {page.showDealerBrands && <DealerBrandsSection title={page.dealerBrandsTitle} />}
 
     {
       page.services.length > 0 && (

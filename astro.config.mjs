@@ -8,6 +8,5 @@ export default defineConfig({
   integrations: [tailwind(), mdx()],
   redirects: {
     '/shtroblenie-i-obsluzhivanie': '/promyshlennye-sistemy',
-    '/kupit-kondicioner': '/',
   },
 });

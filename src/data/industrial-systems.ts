@@ -24,7 +24,7 @@ import type {
 export const siteMeta = {
   title: 'Монтаж VRF/VRV-систем, фанкойлов и полупромышленных кондиционеров в Уфе | УфаКлимат',
   description:
-    'Поставка и монтаж VRF/VRV-систем, фанкойлов, кассетных и канальных кондиционеров в Уфе. Официальный дилер Royal Clima, Haier, Hisense, Hitachi. Договор и смета для юрлиц.',
+    'Поставка и монтаж VRF/VRV-систем, фанкойлов, кассетных и канальных кондиционеров в Уфе. Официальный дилер Royal Clima, Haier, LG, Hisense, Hitachi. Договор и смета для юрлиц.',
 };;
 
 export const menu: MenuItem[] = serviceMenu;
@@ -202,7 +202,7 @@ export const quiz: {
 export const faq: FaqItem[] = [
   {
     q: 'Можно ли закупить оборудование у вас?',
-    a: 'Да. Мы официальный дилер Royal Clima, Haier, Hisense, Hitachi, Funai, Expertaier и High Life. Поставим оборудование вместе с монтажом или отдельно, выставим счёт и закроем документы для юрлиц.',
+    a: 'Да. Мы официальный дилер Royal Clima, Haier, LG, Hisense, Hitachi, Funai, Ultima Comfort, Expertaier и High Life. Поставим оборудование вместе с монтажом или отдельно, выставим счёт и закроем документы для юрлиц.',
   },
   {
     q: 'Чем VRF/VRV-система отличается от обычных сплит-систем?',

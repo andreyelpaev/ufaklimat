@@ -118,7 +118,7 @@ export const asset = (path: string) => `${externalSite}/${path}`;
 export const siteMeta = {
   title: 'Кондиционеры с установкой в Уфе — продажа, монтаж, ремонт | УфаКлимат',
   description:
-    'Официальный дилер Royal Clima, Haier, Hisense, Hitachi, Funai: продажа кондиционеров с установкой в Уфе. Монтаж от 5 000 ₽, ремонт от 1 000 ₽, гарантия на монтаж 2 года.',
+    'Официальный дилер Royal Clima, Haier, LG, Hisense, Hitachi, Funai: продажа кондиционеров с установкой в Уфе. Монтаж от 5 000 ₽, ремонт от 1 000 ₽, гарантия на монтаж 2 года.',
 };
 
 export const menu: MenuItem[] = [
@@ -184,7 +184,7 @@ export const hero = {
   ctaLabel: 'Подобрать кондиционер',
   ctaHref: '#quiz',
   description:
-    'Официальный дилер Royal Clima, Haier, Hisense, Hitachi, Funai, Expertaier и High Life. Продаём кондиционеры и сами устанавливаем: подберём модель под площадь и бюджет, назовём цену с монтажом до выезда. Ремонтируем и обслуживаем любые бренды.',
+    'Официальный дилер Royal Clima, Haier, LG, Hisense, Hitachi, Funai, Ultima Comfort, Expertaier и High Life. Продаём кондиционеры и сами устанавливаем: подберём модель под площадь и бюджет, назовём цену с монтажом до выезда. Ремонтируем и обслуживаем любые бренды.',
   badges: ['Официальный дилер', 'Монтаж своими мастерами', 'Гарантия на монтаж 2 года'],
   ctaSecondaryLabel: 'Бренды',
   ctaSecondaryHref: '#brands',
@@ -200,7 +200,7 @@ export const hero = {
 export const services: ServiceItem[] = [
   {
     title: 'Продажа кондиционеров',
-    text: 'Официальный дилер семи брендов. Подбираем кондиционер под площадь, бюджет и условия монтажа: от бытовой сплит-системы до решения для бизнеса.',
+    text: 'Официальный дилер девяти брендов. Подбираем кондиционер под площадь, бюджет и условия монтажа: от бытовой сплит-системы до решения для бизнеса.',
     image: portfolioIndoorUnitWall01.src,
   },
   {
@@ -277,7 +277,7 @@ export const serviceLinks = {
 };
 
 /** Бренды кондиционеров, у которых мы официальные дилеры. */
-export const dealerBrands = ['Royal Clima', 'Haier', 'Funai', 'Hisense', 'Expertaier', 'High Life', 'Hitachi'];
+export const dealerBrands = ['Royal Clima', 'Haier', 'LG', 'Hisense', 'Hitachi', 'Funai', 'Ultima Comfort', 'Expertaier', 'High Life'];
 
 export const partnerBrands: BrandItem[] = [
   {
@@ -385,7 +385,7 @@ export const advantages: AdvantageItem[] = [
 export const faq: FaqItem[] = [
   {
     q: 'Можно ли купить кондиционер у вас?',
-    a: 'Да, мы официальный дилер Royal Clima, Haier, Hisense, Hitachi, Funai, Expertaier и High Life. Продаём кондиционеры с установкой: подберём модель и назовём цену под ключ. Нужной модели нет в наличии — привезём под заказ.',
+    a: 'Да, мы официальный дилер Royal Clima, Haier, LG, Hisense, Hitachi, Funai, Ultima Comfort, Expertaier и High Life. Продаём кондиционеры с установкой: подберём модель и назовём цену под ключ. Нужной модели нет в наличии — привезём под заказ.',
   },
   {
     q: 'Какой кондиционер лучше выбрать для квартиры, офиса или дома?',

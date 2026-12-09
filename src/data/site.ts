@@ -116,12 +116,13 @@ export const externalSite = 'https://landing-magazin.ru/uslugi/stroyka/konder-6'
 export const asset = (path: string) => `${externalSite}/${path}`;
 
 export const siteMeta = {
-  title: 'УфаКлимат - установка и ремонт кондиционеров в Уфе',
+  title: 'Кондиционеры с установкой в Уфе — продажа, монтаж, ремонт | УфаКлимат',
   description:
-    'Установка, обслуживание и ремонт кондиционеров в Уфе и Башкортостане. Подбор оборудования, монтаж от 5 000 ₽, гарантия 2 года.',
+    'Официальный дилер Royal Clima, Haier, Hisense, Hitachi, Funai: продажа кондиционеров с установкой в Уфе. Монтаж от 5 000 ₽, ремонт от 1 000 ₽, гарантия на монтаж 2 года.',
 };
 
 export const menu: MenuItem[] = [
+  { href: '#brands', label: 'Бренды' },
   { href: '#products', label: 'Каталог' },
   { href: '#deadlines', label: 'Услуги' },
   { href: '/promyshlennye-sistemy/', label: 'Для бизнеса', highlight: true },
@@ -176,25 +177,30 @@ export const contactModal: ContactModalData = {
 };
 
 export const hero = {
-  eyebrow: 'Подбор • Монтаж • Сервис',
-  accent: 'Монтаж кондиционеров',
-  accentHighlight: 'от 5 000 ₽',
-  title: 'ремонт от 1 000 ₽',
-  ctaLabel: 'Позвонить и узнать смету',
+  eyebrow: 'Продажа • Монтаж • Сервис',
+  accent: 'Кондиционеры',
+  accentHighlight: 'с установкой',
+  title: 'в Уфе от дилера',
+  ctaLabel: 'Подобрать кондиционер',
   ctaHref: '#quiz',
+  description:
+    'Официальный дилер Royal Clima, Haier, Hisense, Hitachi, Funai, Expertaier и High Life. Продаём кондиционеры и сами устанавливаем: подберём модель под площадь и бюджет, назовём цену с монтажом до выезда. Ремонтируем и обслуживаем любые бренды.',
+  badges: ['Официальный дилер', 'Монтаж своими мастерами', 'Гарантия на монтаж 2 года'],
+  ctaSecondaryLabel: 'Бренды',
+  ctaSecondaryHref: '#brands',
   backgroundImage: portfolioServiceFreon01.src,
   sideImage: portfolioIndoorUnitOpen01.src,
   highlights: [
-    'Бесплатный выезд мастера',
+    'Продажа кондиционеров с установкой',
+    'Бесплатный выезд и подбор',
     'Мастера с опытом от 15 лет',
-    'Установка, сервис и ремонт любых брендов',
   ],
 };
 
 export const services: ServiceItem[] = [
   {
-    title: 'Подбор и продажа',
-    text: 'Подбираем кондиционер под площадь, бюджет и условия монтажа: от бытовой сплит-системы до решения для бизнеса.',
+    title: 'Продажа кондиционеров',
+    text: 'Официальный дилер семи брендов. Подбираем кондиционер под площадь, бюджет и условия монтажа: от бытовой сплит-системы до решения для бизнеса.',
     image: portfolioIndoorUnitWall01.src,
   },
   {
@@ -377,6 +383,10 @@ export const advantages: AdvantageItem[] = [
 ];
 
 export const faq: FaqItem[] = [
+  {
+    q: 'Можно ли купить кондиционер у вас?',
+    a: 'Да, мы официальный дилер Royal Clima, Haier, Hisense, Hitachi, Funai, Expertaier и High Life. Продаём кондиционеры с установкой: подберём модель и назовём цену под ключ. Нужной модели нет в наличии — привезём под заказ.',
+  },
   {
     q: 'Какой кондиционер лучше выбрать для квартиры, офиса или дома?',
     a: 'Это зависит от площади и сценария использования. До 25 м² обычно выбирают 9 000 BTU, 25–35 м² — 12 000 BTU, большие помещения — от 18 000 BTU.',

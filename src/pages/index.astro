@@ -13,7 +13,7 @@ import DownloadPriceSection from '../components/sections/DownloadPriceSection.as
 import FaqSection from '../components/sections/FaqSection.astro';
 import HeroSection from '../components/sections/HeroSection.astro';
 import ImageGallerySection from '../components/sections/ImageGallerySection.astro';
-import PartnersSection from '../components/sections/PartnersSection.astro';
+import DealerBrandsSection from '../components/sections/DealerBrandsSection.astro';
 import ProductsSection from '../components/sections/ProductsSection.astro';
 import PromotionsSection from '../components/sections/PromotionsSection.astro';
 import QuizSection from '../components/sections/QuizSection.astro';
@@ -31,7 +31,6 @@ import {
   hero,
   menu,
   messengerLinks,
-  partnerBrands,
   portfolio,
   priceLead,
   products,
@@ -58,10 +57,10 @@ import ServiceLinksSection from '../components/sections/ServiceLinksSection.astr
 
   <main>
     <HeroSection {...hero} />
+    <DealerBrandsSection title="Продаём и устанавливаем кондиционеры" />
     <ServicesSection items={services} />
     <ProductsSection items={products} />
     <ServiceLinksSection featured={serviceLinks.featured} repairs={serviceLinks.repairs} />
-    <PartnersSection brands={partnerBrands} />
     <DownloadPriceSection {...priceLead} />
     <ImageGallerySection
       id="process"

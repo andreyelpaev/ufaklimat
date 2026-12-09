@@ -1,6 +1,3 @@
-import centekCassetteSystems from '../assets/centek-cassette-systems.webp';
-import centekDuctSystems from '../assets/centek-duct-systems.webp';
-import centekSplitSystems from '../assets/centek-split-systems.webp';
 import portfolioBracketLevel01 from '../assets/portfolio-bracket-level-01.webp';
 import portfolioIndoorInstallWindow01 from '../assets/portfolio-indoor-install-window-01.webp';
 import portfolioIndoorUnitOpen01 from '../assets/portfolio-indoor-unit-open-01.webp';
@@ -24,10 +21,13 @@ import type {
 export const siteMeta = {
   title: 'Купить кондиционер с установкой в Уфе | УфаКлимат',
   description:
-    'Продажа кондиционеров с установкой в Уфе: подбор по площади, бесплатный замер, монтаж от 5 000 ₽ и гарантия на работы 2 года.',
+    'Кондиционеры Royal Clima, Haier, Hisense, Hitachi, Funai с установкой в Уфе. Официальный дилер: подбор по площади, бесплатный замер, монтаж от 5 000 ₽.',
 };
 
-export const menu: MenuItem[] = serviceMenu;
+export const menu: MenuItem[] = [
+  { href: '#brands', label: 'Бренды' },
+  ...serviceMenu.filter((item) => item.href !== '#services'),
+];
 
 export const hero = {
   eyebrow: 'Продажа • Установка • Гарантия',
@@ -37,7 +37,7 @@ export const hero = {
   ctaLabel: 'Подобрать кондиционер',
   ctaHref: '#quiz',
   description:
-    'Мы дилер кондиционеров: продаём, привозим и устанавливаем сами. Подберём модель под площадь, бюджет и уровень шума, назовём цену комплекта с монтажом до выезда.',
+    'Официальный дилер Royal Clima, Haier, Hisense, Hitachi, Funai, Expertaier и High Life: продаём, привозим и устанавливаем сами. Подберём модель под площадь, бюджет и уровень шума, назовём цену комплекта с монтажом до выезда.',
   priceLabel: 'Монтаж',
   priceValue: 'от 5 000 ₽',
   priceNote:
@@ -50,50 +50,14 @@ export const hero = {
     'Кассетные и канальные для офисов',
     'Продажа и установка одной командой',
   ],
-  ctaSecondaryLabel: 'Какой нужен',
-  ctaSecondaryHref: '#services',
+  ctaSecondaryLabel: 'Бренды',
+  ctaSecondaryHref: '#brands',
 };
 
 export const servicesHeading = 'Какой кондиционер нужен под вашу площадь';
 
-export const services: ServiceItem[] = [
-  {
-    title: 'До 20 м² — модель «07»',
-    text: 'Спальня или детская. Мощность около 2 кВт, тихая работа ночью. Самый популярный вариант для квартиры.',
-    visual: 'ac-duct',
-    image: centekSplitSystems.src,
-  },
-  {
-    title: '20–25 м² — модель «09»',
-    text: 'Комната или кабинет. Мощность около 2,6 кВт, хороший запас для солнечной стороны.',
-    visual: 'ac-duct',
-    image: portfolioIndoorUnitOpen01.src,
-  },
-  {
-    title: '25–35 м² — модель «12»',
-    text: 'Гостиная или кухня-гостиная. Мощность около 3,5 кВт.',
-    visual: 'ac-duct',
-    image: portfolioIndoorInstallWindow01.src,
-  },
-  {
-    title: '35–50 м² — модель «18»',
-    text: 'Большая гостиная, студия, небольшой офис. Мощность около 5 кВт.',
-    visual: 'ac-duct',
-    image: portfolioOutdoorInstall01.src,
-  },
-  {
-    title: 'От 50 м² — модель «24» и мощнее',
-    text: 'Офисы, магазины, залы. Для таких помещений часто выгоднее кассетный или канальный кондиционер.',
-    visual: 'ac-duct',
-    image: centekCassetteSystems.src,
-  },
-  {
-    title: 'Несколько комнат',
-    text: 'Мульти-сплит или канальная система: один наружный блок на фасаде вместо нескольких.',
-    visual: 'ac-duct',
-    image: centekDuctSystems.src,
-  },
-];
+// Блок «Какой кондиционер под площадь» убран: подбор по площади — в квизе и в вопросах.
+export const services: ServiceItem[] = [];
 
 export const processSteps = [
   {
@@ -195,6 +159,10 @@ export const quiz: {
 
 export const faq: FaqItem[] = [
   {
+    q: 'Какие бренды кондиционеров у вас есть?',
+    a: 'Мы официальный дилер Royal Clima, Haier, Hisense, Hitachi, Funai, Expertaier и High Life. Если нужной модели нет в наличии, привезём под заказ.',
+  },
+  {
     q: 'Сколько стоит кондиционер с установкой?',
     a: 'Зависит от модели и мощности. Монтаж стандартной сплит-системы — от 5 000 ₽. Точную цену комплекта под ключ назовём по телефону, когда узнаем площадь и пожелания.',
   },
@@ -219,6 +187,8 @@ export const faq: FaqItem[] = [
     a: 'Да, заключаем договор, выставляем счёт и закрываем документы. Для офисов и магазинов подбираем кассетные, канальные и напольно-потолочные системы.',
   },
 ];
+
+export const showDealerBrands = true;
 
 export const consultationLead = {
   masterVisual: 'ac-duct' as VisualKind,

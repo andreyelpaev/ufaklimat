@@ -270,6 +270,9 @@ export const serviceLinks = {
   ],
 };
 
+/** Бренды кондиционеров, у которых мы официальные дилеры. */
+export const dealerBrands = ['Royal Clima', 'Haier', 'Funai', 'Hisense', 'Expertaier', 'High Life', 'Hitachi'];
+
 export const partnerBrands: BrandItem[] = [
   {
     name: 'Любые бренды',

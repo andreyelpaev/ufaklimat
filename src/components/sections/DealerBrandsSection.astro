@@ -1,0 +1,25 @@
+---
+import { dealerBrands } from '../../data/site';
+---
+
+<!-- Бренды, у которых мы официальные дилеры: отвечает на запросы с названием марки -->
+<section id="brands" class="py-12">
+  <div class="site-container">
+    <div data-reveal class="rounded-3xl border border-brand-200 bg-white px-6 py-8 text-center shadow-soft md:px-10">
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-brand-500">Официальный дилер</p>
+      <h2 class="mt-2 text-2xl font-semibold text-slate-900 md:text-3xl">Продаём и устанавливаем кондиционеры</h2>
+      <ul class="mt-6 flex flex-wrap justify-center gap-3">
+        {
+          dealerBrands.map((brand) => (
+            <li class="rounded-full border border-slate-200 bg-slate-50 px-5 py-2.5 text-base font-bold text-slate-800 md:text-lg">
+              {brand}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mx-auto mt-5 max-w-2xl text-sm leading-6 text-slate-600 md:text-base">
+        Оригинальное оборудование с официальной гарантией производителя. Нужной модели нет в наличии — привезём под заказ.
+      </p>
+    </div>
+  </div>
+</section>

@@ -8,6 +8,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import AdvantagesSection from '../components/sections/AdvantagesSection.astro';
 import ConsultationSection from '../components/sections/ConsultationSection.astro';
 import ContactsSection from '../components/sections/ContactsSection.astro';
+import DealerBrandsSection from '../components/sections/DealerBrandsSection.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
 import HeroSection from '../components/sections/HeroSection.astro';
 import ProcessSection from '../components/sections/ProcessSection.astro';
@@ -78,6 +79,8 @@ export interface ServicePageData {
     submitLabel: string;
   };
   faq: FaqItem[];
+  /** Показать блок брендов, у которых мы дилеры (страницы продажи). */
+  showDealerBrands?: boolean;
   consultationLead: {
     masterVisual: VisualKind;
     masterName: string;
@@ -122,11 +125,17 @@ const jsonLd = [
   <main>
     <HeroSection {...page.hero} />
 
-    <ServicesSection
-      id="services"
-      items={page.services}
-      headingAccent={page.servicesHeading}
-    />
+    {page.showDealerBrands && <DealerBrandsSection />}
+
+    {
+      page.services.length > 0 && (
+        <ServicesSection
+          id="services"
+          items={page.services}
+          headingAccent={page.servicesHeading}
+        />
+      )
+    }
 
     <ProcessSection steps={page.processSteps} text="Прозрачный процесс от заявки до гарантии" />
 

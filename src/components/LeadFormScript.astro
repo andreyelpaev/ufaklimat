@@ -86,12 +86,9 @@ const phoneDisplay = companyInfo.phoneDisplay;
       event.preventDefault();
       const data = new FormData(form);
       const phone = String(data.get('phone') || '').trim();
-      // 8 или 7 в начале — код страны; без него должно остаться 10 цифр, первая 3, 4, 8 или 9.
-      // «89…» из 10 цифр — это мобильный, где потеряли одну цифру, а не код 89x.
-      let digits = phone.replace(/\D/g, '');
-      if (digits.length === 11 && '78'.includes(digits[0])) digits = digits.slice(1);
-      if (digits.length !== 10 || !'3489'.includes(digits[0]) || digits.startsWith('89')) {
-        setStatus('Проверьте номер: похоже, не хватает или лишняя цифра. Пример: 8 917 123-45-67.', false);
+      // Строго не проверяем: даже номер с ошибкой лучше, чем потерянная заявка — бот пометит его.
+      if (phone.replace(/\D/g, '').length < 5) {
+        setStatus('Укажите номер телефона.', false);
         form.querySelector('[name="phone"]')?.focus();
         return;
       }
